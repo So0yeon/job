@@ -3,142 +3,175 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>✨ 직업 월드컵</title>
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet"/>
+<title>직업 월드컵</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"/>
 <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.24.7/babel.min.js"></script>
 <script src="job-images.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Nanum Gothic',sans-serif;min-height:100vh;overflow-x:hidden;transition:background 1.2s ease}
+:root{
+  --bg:#F5F4F0;--surface:#FFFFFF;--ink:#17171C;--ink2:#4E4E58;--muted:#8B8B95;--line:#E6E4DE;
+  --accent:#4F4FD0;--accent-soft:#ECECFB;
+  --shadow:0 1px 2px rgba(23,23,28,.04),0 8px 24px rgba(23,23,28,.06);
+  --shadow-lg:0 2px 4px rgba(23,23,28,.05),0 20px 48px rgba(23,23,28,.12);
+}
+body.dark{--bg:#0E0E12;--surface:#191920;--ink:#F4F4F6;--ink2:#B6B6C0;--muted:#7A7A86;--line:#2A2A33;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);--shadow-lg:0 20px 48px rgba(0,0,0,.5)}
+html,body{background:var(--bg)}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;transition:background-color .6s ease,color .6s ease;overflow-x:hidden}
 #root{min-height:100vh}
-.jua{font-family:'Jua',sans-serif}
+button{font:inherit;color:inherit;border:none;background:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
 
-body.theme-lobby {background:linear-gradient(135deg,#fff9f0 0%,#fff0fa 50%,#f0f4ff 100%)}
-body.theme-t64   {background:linear-gradient(135deg,#e8f5e9 0%,#f1f8e9 50%,#e0f7fa 100%)}
-body.theme-t32   {background:linear-gradient(135deg,#e3f2fd 0%,#e8eaf6 50%,#f3e5f5 100%)}
-body.theme-t16   {background:linear-gradient(135deg,#fff3e0 0%,#fce4ec 50%,#f3e5f5 100%)}
-body.theme-t8    {background:linear-gradient(135deg,#fce4ec 0%,#f3e5f5 50%,#ede7f6 100%)}
-body.theme-t4    {background:linear-gradient(135deg,#ede7f6 0%,#e8eaf6 50%,#e3f2fd 100%)}
-body.theme-final {background:linear-gradient(135deg,#1a0533 0%,#0d1b4a 50%,#0a2a1a 100%)}
-body.theme-result{background:linear-gradient(135deg,#fff9f0 0%,#fff0fa 50%,#f0f4ff 100%)}
+/* 공통 */
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+.btn-primary{width:100%;height:56px;border-radius:16px;background:var(--ink);color:var(--bg);font-size:1.05rem;font-weight:700;
+  transition:transform .15s ease,opacity .15s ease,box-shadow .2s ease;box-shadow:0 6px 20px rgba(23,23,28,.18)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(23,23,28,.24)}
+.btn-primary:active{transform:translateY(0) scale(.99)}
+.btn-primary:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
 
-.bg-deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.bg-blob{position:absolute;border-radius:50%;opacity:.18;transition:all 1.2s ease}
+/* ── 시작 화면 ── */
+.lobby{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:3rem 1.25rem}
+.lobby-inner{width:100%;max-width:420px;text-align:center;animation:rise .6s cubic-bezier(.2,.8,.2,1)}
+.mosaic{display:flex;justify-content:center;margin-bottom:2rem}
+.mosaic-tile{width:64px;height:84px;border-radius:16px;overflow:hidden;background:var(--line);margin:0 -7px;
+  border:3px solid var(--bg);box-shadow:var(--shadow);animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards}
+.mosaic-tile:nth-child(odd){transform:translateY(8px) rotate(-4deg)}
+.mosaic-tile:nth-child(even){transform:rotate(4deg)}
+.mosaic-tile:nth-child(3){width:76px;height:100px;transform:translateY(-6px);z-index:2}
+.mosaic-tile img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-title{font-size:2.75rem;font-weight:800;letter-spacing:-.04em;line-height:1.1;margin:.6rem 0 .8rem}
+.hero-sub{color:var(--ink2);font-size:1rem;line-height:1.6;margin-bottom:2.2rem}
+.form{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:1.5rem;text-align:left;box-shadow:var(--shadow)}
+.field-label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:.5rem}
+.input{width:100%;height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);padding:0 1rem;
+  font:inherit;font-size:1rem;font-weight:600;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s,background .2s;margin-bottom:1.25rem}
+.input::placeholder{color:#B5B5BD;font-weight:500}
+.input:focus{border-color:var(--ink);background:var(--surface);box-shadow:0 0 0 4px rgba(23,23,28,.06)}
+.segmented{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--bg);border-radius:14px;padding:4px;border:1px solid var(--line)}
+.seg-btn{height:42px;border-radius:10px;font-size:.92rem;font-weight:600;color:var(--muted);transition:all .2s ease}
+.seg-btn:hover{color:var(--ink)}
+.seg-btn.active{background:var(--surface);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(23,23,28,.12)}
+.hint{font-size:.82rem;color:var(--muted);margin:.7rem 0 1.4rem;text-align:center}
+.hint b{color:var(--ink);font-weight:700}
+.footnote{margin-top:1.4rem;font-size:.8rem;color:var(--muted);line-height:1.7}
 
-/* 라운드 전환 오버레이 */
-@keyframes transitionFade{0%{opacity:1}80%{opacity:1}100%{opacity:0;pointer-events:none}}
-@keyframes roundIn{0%{opacity:0;transform:scale(.4) rotate(-12deg)}55%{transform:scale(1.18) rotate(2deg)}100%{opacity:1;transform:scale(1) rotate(0deg)}}
+/* ── 게임 화면 ── */
+.game{min-height:100vh;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.5rem .9rem;max-width:880px;width:100%;margin:0 auto}
+.topbar-left{display:flex;align-items:center;gap:.75rem}
+.round-chip{height:30px;padding:0 .85rem;display:inline-flex;align-items:center;border-radius:99px;background:var(--accent);color:#fff;font-size:.85rem;font-weight:700;transition:background .6s}
+body.dark .round-chip{color:#17171C}
+.match{font-size:.88rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.player{font-size:.88rem;font-weight:600;color:var(--ink2);max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.progress{height:3px;background:var(--line);max-width:832px;width:calc(100% - 3rem);margin:0 auto;border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;background:var(--accent);border-radius:99px;transition:width .45s cubic-bezier(.2,.8,.2,1),background .6s}
+.arena{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem 1.25rem 2rem;gap:1.1rem}
+.prompt{font-size:1.5rem;font-weight:800;letter-spacing:-.03em;text-align:center}
+.criteria{font-size:.84rem;color:var(--muted);text-align:center;margin-top:-.6rem;line-height:1.6}
+.duel{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;width:100%;max-width:720px}
+.vs{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:5;width:48px;height:48px;border-radius:50%;
+  background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:800;letter-spacing:.02em;
+  border:4px solid var(--bg);pointer-events:none;transition:background .6s,border-color .6s}
 
-/* 닉네임 화면 */
-.screen-nick{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:2rem;position:relative;z-index:1}
-.nick-card{background:white;border-radius:32px;padding:2.8rem 2.5rem;max-width:460px;width:100%;box-shadow:0 20px 60px rgba(255,130,100,.15),0 4px 16px rgba(0,0,0,.06);text-align:center;animation:popIn .6s cubic-bezier(.34,1.56,.64,1)}
-.title-badge{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,#ff6b6b,#ff8e53);color:white;padding:.5rem 1.4rem;border-radius:99px;font-size:.9rem;margin-bottom:1.2rem;font-weight:700}
-.main-title{font-size:2.8rem;line-height:1.15;margin-bottom:.5rem;background:linear-gradient(135deg,#ff6b6b 0%,#c471ed 50%,#12c2e9 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.sub-title{color:#888;font-size:.95rem;margin-bottom:1.8rem}
-.nick-input{width:100%;padding:1rem 1.4rem;border:2.5px solid #f0e0ff;border-radius:16px;font-size:1.2rem;font-family:'Jua',sans-serif;outline:none;transition:all .2s;background:#fafafa;text-align:center}
-.nick-input:focus{border-color:#c471ed;background:white;box-shadow:0 0 0 4px rgba(196,113,237,.15)}
-.nick-input::placeholder{color:#ccc}
-.round-select{display:flex;gap:.5rem;justify-content:center;margin:1rem 0 1.4rem;flex-wrap:wrap}
-.round-btn{padding:.55rem 1.1rem;border-radius:99px;border:2.5px solid #e8e0ff;background:white;font-family:'Jua',sans-serif;font-size:.88rem;cursor:pointer;transition:all .2s;color:#888}
-.round-btn.active{background:linear-gradient(135deg,#c471ed,#12c2e9);color:white;border-color:transparent;transform:scale(1.06)}
-.start-btn{width:100%;padding:1.1rem;border-radius:20px;border:none;background:linear-gradient(135deg,#ff6b6b 0%,#ff8e53 100%);color:white;font-family:'Jua',sans-serif;font-size:1.4rem;cursor:pointer;transition:all .25s;box-shadow:0 8px 24px rgba(255,107,107,.35)}
-.start-btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 12px 32px rgba(255,107,107,.45)}
-.start-btn:active{transform:scale(.97)}
-.start-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.card{position:relative;min-width:0;display:flex;flex-direction:column;text-align:left;background:var(--surface);border-radius:22px;overflow:hidden;
+  border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,opacity .35s,border-color .25s;
+  animation:rise .45s cubic-bezier(.2,.8,.2,1) backwards}
+.card:nth-of-type(2){animation-delay:.06s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--accent)}
+.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.card-media{position:relative;aspect-ratio:1/1;background:var(--line);overflow:hidden}
+.card-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .card-media img{transform:scale(1.05)}
+.card-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3.5rem;background:var(--accent-soft)}
+.card-shade{position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(to top,rgba(10,10,14,.78),rgba(10,10,14,0))}
+.card-title{position:absolute;left:1rem;right:1rem;bottom:.9rem;color:#fff;display:flex;align-items:flex-end;gap:.45rem}
+.card-title h3{font-size:1.35rem;font-weight:800;letter-spacing:-.03em;line-height:1.2;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.card-title span{font-size:1.15rem;line-height:1.35}
+.card-body{padding:.95rem 1rem 1.1rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-work{font-size:.86rem;line-height:1.6;color:var(--ink2)}
+.card-person{font-size:.78rem;color:var(--muted);font-weight:600;margin-top:auto}
+.card-person b{color:var(--ink);font-weight:700}
+.card.is-chosen{transform:translateY(-4px) scale(1.02);border-color:var(--accent);box-shadow:0 0 0 3px var(--accent),var(--shadow-lg)}
+.card.is-out{opacity:.25;transform:scale(.96);filter:grayscale(1)}
+.check{position:absolute;top:.8rem;right:.8rem;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;animation:pop .3s cubic-bezier(.2,.8,.2,1.4)}
+.comment{font-size:.92rem;color:var(--ink2);background:var(--surface);border:1px solid var(--line);padding:.6rem 1.1rem;border-radius:99px;
+  animation:rise .35s ease;text-align:center;max-width:100%}
+.remaining{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
 
-/* 게임 화면 */
-.screen-game{min-height:100vh;display:flex;flex-direction:column;padding:1rem 1.2rem;position:relative;z-index:1}
-.game-header{margin-bottom:.8rem;position:relative;z-index:1}
-.progress-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
-.round-badge{padding:.38rem 1.1rem;border-radius:99px;font-size:.85rem;font-weight:700;color:white;transition:all .8s ease}
-.progress-bar-bg{height:10px;border-radius:99px;overflow:hidden;transition:background .8s ease}
-.progress-bar-fill{height:100%;border-radius:99px;transition:width .5s ease,background .8s ease}
+/* 라운드 전환 */
+.transition{position:fixed;inset:0;z-index:999;background:#0E0E12;display:flex;align-items:center;justify-content:center;
+  animation:overlay 1.9s ease forwards}
+.transition-inner{text-align:center;color:#fff;animation:zoomIn 1.9s cubic-bezier(.2,.8,.2,1) forwards}
+.transition-label{font-size:clamp(3.5rem,14vw,6.5rem);font-weight:800;letter-spacing:-.05em;line-height:1;margin:.8rem 0 1rem}
+.transition-flavor{font-size:1rem;color:rgba(255,255,255,.65)}
 
-.vs-area{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;position:relative;z-index:1}
-.cards-row{display:flex;gap:.9rem;align-items:stretch;width:100%;max-width:640px}
-
-/* 직업 카드 */
-.job-card{flex:1;background:white;border-radius:24px;overflow:hidden;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.08);transition:all .25s cubic-bezier(.34,1.56,.64,1);border:3px solid transparent;display:flex;flex-direction:column}
-.job-card:hover{transform:translateY(-8px) scale(1.04);box-shadow:0 20px 50px rgba(0,0,0,.16);border-color:#c471ed}
-.job-card:active{transform:scale(.96)}
-.job-card.chosen{animation:cardWin .45s ease forwards}
-.job-card.unchosen{animation:cardLose .45s ease forwards}
-.job-card.dark-card{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)}
-.job-card.dark-card:hover{border-color:#ffd700;box-shadow:0 20px 60px rgba(255,215,0,.28)}
-
-.card-img-wrap{width:100%;aspect-ratio:4/3;position:relative;overflow:hidden;background:linear-gradient(135deg,#f8f0ff,#f0f4ff);flex-shrink:0}
-.card-img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
-.job-card:hover .card-img{transform:scale(1.1)}
-.card-skeleton{position:absolute;inset:0;background:linear-gradient(90deg,#f0e8ff 25%,#e8d8ff 50%,#f0e8ff 75%);background-size:200%;animation:shimmer 1.5s infinite}
-.card-emoji-fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3.2rem}
-
-.card-body{padding:.75rem .7rem .9rem;text-align:center;flex:1;display:flex;flex-direction:column;gap:.25rem}
-.job-name{font-size:1.05rem;color:#222;font-weight:800;line-height:1.2}
-.job-name.dk{color:white}
-.job-work{font-size:.7rem;color:#888;line-height:1.55;flex:1}
-.job-work.dk{color:rgba(255,255,255,.68)}
-.job-person{font-size:.67rem;color:#a020c0;font-weight:700}
-.job-person.dk{color:#ffd700}
-.pick-hint{font-size:.67rem;color:#ddd}
-.pick-hint.dk{color:rgba(255,255,255,.35)}
-
-.vs-badge{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:1.1rem;font-weight:900;font-family:'Jua',sans-serif;flex-shrink:0;animation:pulse 2s infinite}
-
-.comment-box{border-radius:16px;padding:.6rem 1.2rem;font-size:.86rem;box-shadow:0 4px 16px rgba(0,0,0,.06);max-width:460px;text-align:center;animation:slideUp .4s ease}
-.comment-box.lt{background:white;color:#555}
-.comment-box.dk{background:rgba(255,255,255,.1);color:rgba(255,255,255,.85);backdrop-filter:blur(8px)}
-
-/* 결과 화면 */
-.screen-result{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;position:relative;z-index:1;text-align:center}
-.result-card{background:white;border-radius:36px;padding:2.5rem 2rem;max-width:500px;width:100%;box-shadow:0 24px 80px rgba(196,113,237,.2);animation:popIn .7s cubic-bezier(.34,1.56,.64,1);position:relative;z-index:1}
-.winner-crown{font-size:3.2rem;animation:bounce 1s ease infinite alternate;display:block;margin-bottom:.4rem}
-.result-title{font-size:1rem;color:#aaa;margin-bottom:.3rem}
-.nick-hl{color:#c471ed;font-size:1.15rem}
-.winner-img-wrap{width:180px;height:180px;margin:.9rem auto;border-radius:24px;overflow:hidden;box-shadow:0 12px 40px rgba(196,113,237,.25);background:linear-gradient(135deg,#f8f0ff,#f0f4ff);position:relative}
-.winner-img{width:100%;height:100%;object-fit:cover}
-.winner-emoji-big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5rem}
-.winner-name{font-size:2rem;background:linear-gradient(135deg,#ff6b6b,#c471ed);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:.4rem 0}
-.winner-desc{color:#666;font-size:.88rem;margin-bottom:.6rem;line-height:1.65}
-.winner-person-box{display:inline-flex;align-items:center;gap:.5rem;background:#fff0fb;border:1.5px solid #f0d0ff;border-radius:12px;padding:.42rem .9rem;font-size:.8rem;color:#a020c0;font-weight:700;margin-bottom:1rem}
-.info-section{margin-bottom:1rem;text-align:left}
-.info-label{font-size:.74rem;color:#bbb;font-weight:700;letter-spacing:.06em;margin-bottom:.45rem;text-transform:uppercase}
-.tag-row{display:flex;flex-wrap:wrap;gap:.4rem}
-.tag{padding:.35rem .82rem;border-radius:99px;font-size:.78rem;font-weight:700}
-.tag-skill{background:#f0e8ff;color:#9c4dd8}
-.tag-subject{background:#e8f4ff;color:#3b82f6}
-.tag-trait{background:#fff0e8;color:#ea580c}
-.link-section{margin-top:1rem}
-.link-btn{display:flex;align-items:center;gap:.6rem;padding:.75rem 1rem;border-radius:14px;background:#f8f4ff;border:1.5px solid #e8d8ff;text-decoration:none;color:#7c3aed;font-size:.84rem;font-weight:700;transition:all .2s;margin-bottom:.5rem}
-.link-btn:hover{background:#f0e4ff;transform:translateX(4px)}
-.link-icon{font-size:1.1rem;flex-shrink:0}
-.retry-btn{width:100%;margin-top:1.3rem;padding:.95rem;border-radius:20px;border:none;background:linear-gradient(135deg,#c471ed,#12c2e9);color:white;font-family:'Jua',sans-serif;font-size:1.3rem;cursor:pointer;transition:all .25s;box-shadow:0 8px 24px rgba(196,113,237,.35)}
-.retry-btn:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(196,113,237,.45)}
+/* ── 결과 화면 ── */
+.result{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2.5rem 1.25rem}
+.result-card{position:relative;z-index:1;width:100%;max-width:520px;background:var(--surface);border:1px solid var(--line);border-radius:28px;
+  overflow:hidden;box-shadow:var(--shadow-lg);animation:rise .7s cubic-bezier(.2,.8,.2,1)}
+.result-media{position:relative;aspect-ratio:16/11;background:var(--line)}
+.result-media img{width:100%;height:100%;object-fit:cover;display:block}
+.result-media .card-fallback{font-size:5rem}
+.result-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,14,.82) 0%,rgba(10,10,14,.1) 55%,rgba(10,10,14,0) 100%)}
+.result-head{position:absolute;left:1.6rem;right:1.6rem;bottom:1.4rem;color:#fff}
+.result-head .eyebrow{color:rgba(255,255,255,.8)}
+.result-head h1{font-size:2.4rem;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:.3rem}
+.result-body{padding:1.6rem}
+.result-desc{font-size:1rem;line-height:1.7;color:var(--ink2)}
+.person-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.2rem;padding:.9rem 1rem;border-radius:14px;background:var(--bg)}
+.person-row span{font-size:.82rem;color:var(--muted);font-weight:600}
+.person-row strong{font-size:.92rem;font-weight:700;text-align:right}
+.facts{margin-top:1.5rem;display:flex;flex-direction:column;gap:1.1rem}
+.fact dt{font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:.5rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{font-size:.85rem;font-weight:600;padding:.4rem .8rem;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.chip.c1{background:#ECECFB;border-color:#DCDCF6;color:#3F3FB0}
+.chip.c2{background:#E4F3EC;border-color:#CFE9DC;color:#21744F}
+.chip.c3{background:#FCEEE4;border-color:#F6DCC9;color:#A9501F}
+.links{margin-top:1.6rem;border-top:1px solid var(--line)}
+.link-row{display:flex;align-items:center;justify-content:space-between;padding:1rem .2rem;border-bottom:1px solid var(--line);font-size:.95rem;font-weight:600;transition:color .2s,padding .2s}
+.link-row:hover{color:var(--accent);padding-left:.5rem}
+.link-row span{color:var(--muted);font-size:1.05rem}
+.result-body .btn-primary{margin-top:1.6rem}
 
 /* 애니메이션 */
-@keyframes popIn{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:scale(1)}}
-@keyframes slideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-@keyframes shimmer{0%{background-position:200%}100%{background-position:-200%}}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
-@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
-@keyframes cardWin{0%{transform:scale(1)}40%{transform:scale(1.09)}100%{transform:scale(1)}}
-@keyframes cardLose{0%{opacity:1}100%{opacity:.22;transform:scale(.88) rotate(-4deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes overlay{0%{opacity:0}12%{opacity:1}82%{opacity:1}100%{opacity:0;pointer-events:none}}
+@keyframes zoomIn{0%{opacity:0;transform:scale(.92)}20%{opacity:1;transform:scale(1)}80%{opacity:1;transform:scale(1.02)}100%{opacity:0;transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-@media(max-width:480px){
-  .main-title{font-size:2.2rem}
-  .job-name{font-size:.92rem}
-  .cards-row{gap:.6rem}
-  .winner-name{font-size:1.75rem}
-  .card-img-wrap{aspect-ratio:1}
-  .job-work{font-size:.65rem}
+@media(max-width:560px){
+  .hero-title{font-size:2.3rem}
+  .topbar{padding:.9rem 1rem .75rem}
+  .progress{width:calc(100% - 2rem)}
+  .arena{padding:1.1rem .75rem 1.5rem;gap:.9rem}
+  .prompt{font-size:1.25rem}
+  .duel{gap:.6rem}
+  .vs{width:40px;height:40px;font-size:.75rem;border-width:3px}
+  .card{border-radius:18px}
+  .card-media{aspect-ratio:4/5}
+  .card-title{left:.75rem;right:.75rem;bottom:.7rem}
+  .card-title h3{font-size:1.05rem}
+  .card-title span{display:none}
+  .card-body{padding:.75rem .75rem .9rem}
+  .card-work{font-size:.76rem;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .card-person{font-size:.72rem}
+  .result-head h1{font-size:2rem}
+  .result-body{padding:1.3rem}
 }
 </style>
 </head>
-<body class="theme-lobby">
+<body>
 <div id="root"></div>
 <script type="text/babel">
-const { useState, useEffect, useRef, useCallback } = React;
+const { useState, useEffect, useRef, useCallback, useMemo } = React;
 
 // ══════ 직업 데이터 (매 판 이 중에서 무작위로 뽑음) ══════
 const ALL_JOBS = [
@@ -625,50 +658,14 @@ const ALL_JOBS = [
    skills:["손재주","공간감각","인내심"], subjects:["실과","수학","미술"], traits:["만들기를 좋아하는 사람","꼼꼼한 사람"]},
 ];
 
-// ══════ 라운드 테마 ══════
+// ══════ 라운드 테마 (라운드마다 강조색 하나, 결승은 어두운 화면) ══════
 const THEMES = {
-  64:{bodyClass:"theme-t64",  bg1:"#4caf50",bg2:"#00bcd4",bg3:"#8bc34a",
-      badgeGrad:"linear-gradient(135deg,#43a047,#00acc1)",
-      pbBg:"#e0f2f1",pbFill:"linear-gradient(90deg,#43a047,#00acc1)",
-      vsBg:"linear-gradient(135deg,#43a047,#00acc1)",
-      dk:false,label:"64강",icon:"🌱",
-      flavor:"64개 직업 예선! 어떤 직업이 살아남을까?",
-      trBg:"linear-gradient(135deg,#2e7d32,#00838f)",trColor:"#ffffff"},
-  32:{bodyClass:"theme-t32",  bg1:"#3f51b5",bg2:"#9c27b0",bg3:"#00bcd4",
-      badgeGrad:"linear-gradient(135deg,#3949ab,#8e24aa)",
-      pbBg:"#ede7f6",pbFill:"linear-gradient(90deg,#3949ab,#8e24aa)",
-      vsBg:"linear-gradient(135deg,#3949ab,#8e24aa)",
-      dk:false,label:"32강",icon:"⚡",
-      flavor:"32강! 절반이 탈락! 이제 더 치열해져!",
-      trBg:"linear-gradient(135deg,#283593,#6a1b9a)",trColor:"#ffffff"},
-  16:{bodyClass:"theme-t16",  bg1:"#ff9800",bg2:"#e91e63",bg3:"#9c27b0",
-      badgeGrad:"linear-gradient(135deg,#fb8c00,#e91e63)",
-      pbBg:"#fff3e0",pbFill:"linear-gradient(90deg,#fb8c00,#e91e63)",
-      vsBg:"linear-gradient(135deg,#fb8c00,#e91e63)",
-      dk:false,label:"16강",icon:"🔥",
-      flavor:"16강! 이제 진짜 실력자들의 대결 시작!",
-      trBg:"linear-gradient(135deg,#e65100,#880e4f)",trColor:"#ffffff"},
-  8: {bodyClass:"theme-t8",   bg1:"#e91e63",bg2:"#9c27b0",bg3:"#f44336",
-      badgeGrad:"linear-gradient(135deg,#c2185b,#7b1fa2)",
-      pbBg:"#fce4ec",pbFill:"linear-gradient(90deg,#c2185b,#7b1fa2)",
-      vsBg:"linear-gradient(135deg,#c2185b,#7b1fa2)",
-      dk:false,label:"8강",icon:"💥",
-      flavor:"8강! TOP 8! 지금부터 진짜 승부!",
-      trBg:"linear-gradient(135deg,#880e4f,#4a148c)",trColor:"#ffffff"},
-  4: {bodyClass:"theme-t4",   bg1:"#673ab7",bg2:"#3f51b5",bg3:"#9c27b0",
-      badgeGrad:"linear-gradient(135deg,#512da8,#303f9f)",
-      pbBg:"#ede7f6",pbFill:"linear-gradient(90deg,#512da8,#303f9f)",
-      vsBg:"linear-gradient(135deg,#512da8,#303f9f)",
-      dk:false,label:"4강",icon:"🌟",
-      flavor:"4강 진출! 단 4개의 직업만 남았다!",
-      trBg:"linear-gradient(135deg,#311b92,#1a237e)",trColor:"#e8d5ff"},
-  2: {bodyClass:"theme-final", bg1:"#ffd700",bg2:"#ff6b6b",bg3:"#c471ed",
-      badgeGrad:"linear-gradient(135deg,#ffd700,#ff8e53)",
-      pbBg:"rgba(255,255,255,.12)",pbFill:"linear-gradient(90deg,#ffd700,#ff8e53)",
-      vsBg:"linear-gradient(135deg,#ffd700,#ff8e53)",
-      dk:true,label:"결승",icon:"🏆",
-      flavor:"드디어 결승! 나의 원픽 직업을 결정해!",
-      trBg:"linear-gradient(135deg,#0d0020,#000d2e)",trColor:"#ffd700"},
+  64:{label:"64강",accent:"#2F9E6E",soft:"#E3F4EC",dark:false,flavor:"64개 직업 예선, 어떤 직업이 살아남을까?"},
+  32:{label:"32강",accent:"#3B6FE0",soft:"#E5EDFC",dark:false,flavor:"절반이 탈락했어. 이제 더 치열해져!"},
+  16:{label:"16강",accent:"#E0703B",soft:"#FCEDE4",dark:false,flavor:"진짜 실력자들의 대결이 시작돼"},
+  8: {label:"8강", accent:"#D64570",soft:"#FBE6ED",dark:false,flavor:"TOP 8, 지금부터 진짜 승부!"},
+  4: {label:"4강", accent:"#7B4FD6",soft:"#EFE8FB",dark:false,flavor:"단 4개의 직업만 남았어"},
+  2: {label:"결승",accent:"#E8B64C",soft:"#2A2619",dark:true, flavor:"나의 원픽 직업을 결정할 시간"},
 };
 function getTheme(size){
   if(size>=64) return THEMES[64];
@@ -678,8 +675,9 @@ function getTheme(size){
   if(size>=4)  return THEMES[4];
   return THEMES[2];
 }
+const themeVars=t=>({"--accent":t.accent,"--accent-soft":t.soft});
 
-const ROUND_OPTS=[{label:"8강",count:8},{label:"16강",count:16},{label:"32강",count:32},{label:"64강",count:64}];
+const ROUND_OPTS=[{label:"8강",count:8,min:4},{label:"16강",count:16,min:8},{label:"32강",count:32,min:16},{label:"64강",count:64,min:30}];
 
 const COMMENTS={
   early:["예선 통과할 수 있을까? 🌱","처음엔 다 괜찮아 보이지ㅋㅋ","어떤 직업이 숨어있을까? 👀","아직 많이 남았어! 천천히 골라봐~","이 조합 쉽지 않은데? 😅"],
@@ -698,10 +696,15 @@ function pickComment(size,total){
 }
 
 // 사진 주소는 job-images.js 에 고정 저장 (API 호출 없음 → 요청 한도 걱정 없음)
-// 주소가 없는 직업은 이모지로 표시돼요.
-function useJobImg(keyword){
-  const src=(window.JOB_IMAGES||{})[keyword]||null;
-  return {src,loading:false};
+// 주소가 없거나 사진을 못 불러오면 이모지로 표시해요.
+function jobImg(keyword){
+  return (window.JOB_IMAGES||{})[keyword]||null;
+}
+function JobPhoto({job}){
+  const src=jobImg(job.keyword);
+  const [err,setErr]=useState(false);
+  if(!src||err) return <div className="card-fallback">{job.emoji}</div>;
+  return <img src={src} alt={job.name} onError={()=>setErr(true)}/>;
 }
 
 function shuffle(arr){
@@ -710,81 +713,67 @@ function shuffle(arr){
   return a;
 }
 
-// ══════ 배경 ══════
-function BgDeco({t}){
-  const c=t||{bg1:"#ff6b6b",bg2:"#c471ed",bg3:"#12c2e9"};
-  return(
-    <div className="bg-deco">
-      <div className="bg-blob" style={{width:420,height:420,background:`radial-gradient(${c.bg1},transparent)`,top:-130,left:-130}}/>
-      <div className="bg-blob" style={{width:360,height:360,background:`radial-gradient(${c.bg2},transparent)`,bottom:-90,right:-90}}/>
-      <div className="bg-blob" style={{width:300,height:300,background:`radial-gradient(${c.bg3},transparent)`,top:"42%",left:"32%"}}/>
-    </div>
-  );
-}
+function setBodyDark(dark){document.body.classList.toggle("dark",!!dark);}
 
 // ══════ 라운드 전환 ══════
 function RoundTransition({theme,show,onDone}){
   useEffect(()=>{if(!show)return;const t=setTimeout(onDone,1900);return()=>clearTimeout(t);},[show]);
   if(!show)return null;
   return(
-    <div style={{position:"fixed",inset:0,zIndex:999,background:theme.trBg,display:"flex",alignItems:"center",justifyContent:"center",flexDirection:"column",gap:"1rem",animation:"transitionFade 1.9s ease forwards"}}>
-      <div style={{textAlign:"center",animation:"roundIn 1.6s cubic-bezier(.34,1.56,.64,1) forwards"}}>
-        <div style={{fontSize:"5rem",marginBottom:".5rem"}}>{theme.icon}</div>
-        <div style={{fontFamily:"'Jua',sans-serif",fontSize:"3rem",color:theme.trColor,textShadow:"0 4px 24px rgba(0,0,0,.4)"}}>{theme.label}</div>
-        <div style={{fontSize:"1rem",color:theme.trColor,opacity:.8,marginTop:".5rem"}}>{theme.flavor}</div>
+    <div className="transition" style={themeVars(theme)}>
+      <div className="transition-inner">
+        <span className="eyebrow">Next Round</span>
+        <div className="transition-label" style={{color:theme.accent}}>{theme.label}</div>
+        <p className="transition-flavor">{theme.flavor}</p>
       </div>
     </div>
   );
 }
 
 // ══════ 직업 카드 ══════
-function JobCard({job,onClick,chosen,unchosen,isDark}){
-  const {src,loading}=useJobImg(job.keyword);
-  const cls=["job-card",chosen?"chosen":"",unchosen?"unchosen":"",isDark?"dark-card":""].join(" ");
+function JobCard({job,onClick,chosen,unchosen}){
+  const cls=["card",chosen?"is-chosen":"",unchosen?"is-out":""].join(" ");
   return(
-    <div className={cls} onClick={()=>!chosen&&!unchosen&&onClick(job)}>
-      <div className="card-img-wrap">
-        {loading&&<div className="card-skeleton"/>}
-        {!loading&&src&&<img className="card-img" src={src} alt={job.name} loading="lazy"/>}
-        {!loading&&!src&&<div className="card-emoji-fb">{job.emoji}</div>}
+    <button type="button" className={cls} onClick={()=>!chosen&&!unchosen&&onClick(job)}>
+      <div className="card-media">
+        <JobPhoto job={job}/>
+        <div className="card-shade"/>
+        <div className="card-title"><span>{job.emoji}</span><h3>{job.name}</h3></div>
+        {chosen&&<div className="check">✓</div>}
       </div>
       <div className="card-body">
-        <div className={`job-name jua ${isDark?"dk":""}`}>{job.emoji} {job.name}</div>
-        <div className={`job-work ${isDark?"dk":""}`}>{job.work}</div>
-        {job.person&&<div className={`job-person ${isDark?"dk":""}`}>✨ {job.person}</div>}
-        <div className={`pick-hint ${isDark?"dk":""}`}>👆 탭해서 선택!</div>
+        <p className="card-work">{job.work}</p>
+        {job.person&&<p className="card-person">대표 인물 · <b>{job.person}</b></p>}
       </div>
-    </div>
+    </button>
   );
 }
 
 // ══════ 결과 화면 ══════
 function ResultScreen({winner,nickname,onRetry}){
-  const {src,loading}=useJobImg(winner.keyword);
   const canvasRef=useRef(null);
   useEffect(()=>{
     const cv=canvasRef.current;if(!cv)return;
     const ctx=cv.getContext("2d");cv.width=window.innerWidth;cv.height=window.innerHeight;
-    const colors=["#ff6b6b","#c471ed","#12c2e9","#ffd93d","#6bcb77","#ff8e53","#a855f7","#ec4899"];
-    const pieces=Array.from({length:160},()=>({
+    const colors=["#4F4FD0","#2F9E6E","#E0703B","#D64570","#E8B64C","#3B6FE0"];
+    const pieces=Array.from({length:120},()=>({
       x:Math.random()*cv.width,y:Math.random()*-cv.height,
-      r:Math.random()*9+4,color:colors[Math.floor(Math.random()*colors.length)],
-      speed:Math.random()*3.5+1.5,spin:(Math.random()-.5)*.22,angle:0,
-      shape:Math.random()>.5?"rect":"circle",
+      r:Math.random()*7+4,color:colors[Math.floor(Math.random()*colors.length)],
+      speed:Math.random()*2.5+1.5,spin:(Math.random()-.5)*.2,angle:0,
     }));
     let raf;
     const draw=()=>{
       ctx.clearRect(0,0,cv.width,cv.height);
       pieces.forEach(p=>{
         ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.fillStyle=p.color;
-        if(p.shape==="circle"){ctx.beginPath();ctx.arc(0,0,p.r/2,0,Math.PI*2);ctx.fill();}
-        else ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*.55);
+        ctx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);
         ctx.restore();p.y+=p.speed;p.angle+=p.spin;
-        if(p.y>cv.height){p.y=-20;p.x=Math.random()*cv.width;}
+        if(p.y>cv.height+20){p.y=-20;p.x=Math.random()*cv.width;}
       });
       raf=requestAnimationFrame(draw);
     };
-    draw();const t=setTimeout(()=>cancelAnimationFrame(raf),7000);
+    draw();
+    const t=setTimeout(()=>{cancelAnimationFrame(raf);ctx.clearRect(0,0,cv.width,cv.height);},6000);
     return()=>{cancelAnimationFrame(raf);clearTimeout(t);};
   },[]);
 
@@ -793,44 +782,33 @@ function ResultScreen({winner,nickname,onRetry}){
   const careerUrl="https://www.career.go.kr/cnet/front/main/main.do";
 
   return(
-    <div className="screen-result">
+    <div className="result">
       <canvas ref={canvasRef} style={{position:"fixed",inset:0,pointerEvents:"none",zIndex:0}}/>
-      <div className="result-card">
-        <span className="winner-crown jua">🏆</span>
-        <p className="result-title jua"><span className="nick-hl">{nickname}</span>의 원픽 직업!</p>
-        <div className="winner-img-wrap">
-          {loading&&<div className="card-skeleton" style={{position:"absolute",inset:0}}/>}
-          {!loading&&src&&<img className="winner-img" src={src} alt={winner.name}/>}
-          {!loading&&!src&&<div className="winner-emoji-big">{winner.emoji}</div>}
+      <article className="result-card">
+        <div className="result-media">
+          <JobPhoto job={winner}/>
+          <div className="result-shade"/>
+          <div className="result-head">
+            <span className="eyebrow">{nickname}의 원픽 직업</span>
+            <h1>{winner.emoji} {winner.name}</h1>
+          </div>
         </div>
-        <h2 className="winner-name jua">{winner.emoji} {winner.name}</h2>
-        <p className="winner-desc">{winner.work}</p>
-        {winner.person&&<div className="winner-person-box">✨ 대표 인물: {winner.person}</div>}
-        <div className="info-section">
-          <div className="info-label">💪 필요한 능력</div>
-          <div className="tag-row">{winner.skills.map(s=><span key={s} className="tag tag-skill">{s}</span>)}</div>
+        <div className="result-body">
+          <p className="result-desc">{winner.work}</p>
+          {winner.person&&<div className="person-row"><span>대표 인물</span><strong>{winner.person}</strong></div>}
+          <dl className="facts">
+            <div className="fact"><dt>필요한 능력</dt><dd className="chips">{winner.skills.map(s=><span key={s} className="chip c1">{s}</span>)}</dd></div>
+            <div className="fact"><dt>관련 교과</dt><dd className="chips">{winner.subjects.map(s=><span key={s} className="chip c2">{s}</span>)}</dd></div>
+            <div className="fact"><dt>이런 사람에게 잘 맞아요</dt><dd className="chips">{winner.traits.map(t=><span key={t} className="chip c3">{t}</span>)}</dd></div>
+          </dl>
+          <nav className="links">
+            <a className="link-row" href={searchUrl} target="_blank" rel="noreferrer">구글에서 더 알아보기<span>↗</span></a>
+            <a className="link-row" href={ytUrl} target="_blank" rel="noreferrer">{winner.name} 인터뷰 영상 보기<span>↗</span></a>
+            <a className="link-row" href={careerUrl} target="_blank" rel="noreferrer">커리어넷에서 진로 탐색하기<span>↗</span></a>
+          </nav>
+          <button className="btn-primary" onClick={onRetry}>다시 하기</button>
         </div>
-        <div className="info-section">
-          <div className="info-label">📖 관련 교과</div>
-          <div className="tag-row">{winner.subjects.map(s=><span key={s} className="tag tag-subject">{s}</span>)}</div>
-        </div>
-        <div className="info-section">
-          <div className="info-label">🙋 이런 사람에게 잘 맞아요</div>
-          <div className="tag-row">{winner.traits.map(t=><span key={t} className="tag tag-trait">{t}</span>)}</div>
-        </div>
-        <div className="link-section">
-          <a className="link-btn" href={searchUrl} target="_blank" rel="noreferrer">
-            <span className="link-icon">🔍</span> 구글에서 더 알아보기
-          </a>
-          <a className="link-btn" href={ytUrl} target="_blank" rel="noreferrer">
-            <span className="link-icon">▶️</span> {winner.name} 인터뷰 영상 보기
-          </a>
-          <a className="link-btn" href={careerUrl} target="_blank" rel="noreferrer">
-            <span className="link-icon">🌟</span> 커리어넷에서 진로 탐색하기
-          </a>
-        </div>
-        <button className="retry-btn jua" onClick={onRetry}>🔄 다시 하기</button>
-      </div>
+      </article>
     </div>
   );
 }
@@ -850,7 +828,8 @@ function GameScreen({nickname,jobs,total,onFinish}){
   const pairs=Math.floor(bracket.length/2);
   const done=Math.floor(cur/2);
 
-  useEffect(()=>{document.body.className=theme.bodyClass;return()=>{document.body.className="theme-lobby";};},[theme.bodyClass]);
+  useEffect(()=>{setBodyDark(theme.dark);},[theme.dark]);
+  useEffect(()=>()=>setBodyDark(false),[]);
 
   const pick=useCallback((picked)=>{
     const other=bracket[cur]===picked?bracket[cur+1]:bracket[cur];
@@ -867,7 +846,7 @@ function GameScreen({nickname,jobs,total,onFinish}){
       } else {
         setWinners(nw);setCur(nc);
       }
-    },480);
+    },520);
   },[cur,bracket,winners,onFinish,total]);
 
   const onTransDone=()=>{
@@ -877,87 +856,85 @@ function GameScreen({nickname,jobs,total,onFinish}){
 
   const nextTheme=pending?getTheme(pending.length):theme;
   const left=bracket[cur];const right=bracket[cur+1];
+  const progress=Math.min((done/pairs)*100,100);
 
   return(
     <>
       <RoundTransition theme={nextTheme} show={showTrans} onDone={onTransDone}/>
-      <div className="screen-game">
-        <BgDeco t={theme}/>
-        <div className="game-header">
-          <div className="progress-info">
-            <span className="round-badge jua" style={{background:theme.badgeGrad}}>
-              {theme.icon} {theme.label}
-            </span>
-            <span style={{fontSize:".78rem",color:theme.dk?"rgba(255,255,255,.55)":"#bbb",fontWeight:700}}>
-              {done+1} / {pairs} 경기
-            </span>
+      <div className="game" style={themeVars(theme)}>
+        <header className="topbar">
+          <div className="topbar-left">
+            <span className="round-chip">{theme.label}</span>
+            <span className="match">{done+1} / {pairs}</span>
           </div>
-          <div className="progress-bar-bg" style={{background:theme.pbBg}}>
-            <div className="progress-bar-fill" style={{width:`${Math.min((done/pairs)*100,100)}%`,background:theme.pbFill}}/>
-          </div>
-        </div>
+          <span className="player">{nickname}</span>
+        </header>
+        <div className="progress"><div className="progress-fill" style={{width:`${progress}%`}}/></div>
 
-        <div className="vs-area">
-          <p className="jua" style={{fontSize:".88rem",color:theme.dk?"rgba(255,255,255,.45)":"#bbb"}}>
-            💰경제성 ⚖️삶의 균형 🌟적성 🚀미래성 🎖️사회적 인정 등을 고려해 더 끌리는 직업을 골라봐!
-          </p>
-          <div className="cards-row">
+        <main className="arena">
+          <h2 className="prompt">더 끌리는 직업을 골라봐</h2>
+          <p className="criteria">경제성 · 삶의 균형 · 적성 · 미래성 · 사회적 인정</p>
+          <div className="duel">
             {left&&right&&<>
               <JobCard key={`${left.id}-${cur}-${bracket.length}`} job={left}
-                onClick={pick} chosen={chosen===left.id} unchosen={unchosen===left.id} isDark={theme.dk}/>
-              <div className="vs-badge" style={{background:theme.vsBg,boxShadow:"0 8px 24px rgba(0,0,0,.22)"}}>
-                <span className="jua">VS</span>
-              </div>
+                onClick={pick} chosen={chosen===left.id} unchosen={unchosen===left.id}/>
               <JobCard key={`${right.id}-${cur}-${bracket.length}`} job={right}
-                onClick={pick} chosen={chosen===right.id} unchosen={unchosen===right.id} isDark={theme.dk}/>
+                onClick={pick} chosen={chosen===right.id} unchosen={unchosen===right.id}/>
+              <div className="vs">VS</div>
             </>}
           </div>
-          <div className={`comment-box ${theme.dk?"dk":"lt"}`} key={comment}>{comment}</div>
-          <p style={{fontSize:".72rem",color:theme.dk?"rgba(255,255,255,.3)":"#ddd",marginTop:".2rem"}}>
-            {nickname} 진행중 ✨ 남은 직업 {bracket.length - done*2}개
-          </p>
-        </div>
+          <p className="comment" key={comment}>{comment}</p>
+          <p className="remaining">남은 직업 {bracket.length - done*2}개</p>
+        </main>
       </div>
     </>
   );
 }
 
-// ══════ 닉네임 화면 ══════
+// ══════ 시작 화면 ══════
 function NicknameScreen({onStart}){
   const [nick,setNick]=useState("");
   const [cnt,setCnt]=useState(16);
+  const preview=useMemo(()=>shuffle(ALL_JOBS.filter(j=>jobImg(j.keyword))).slice(0,5),[]);
+  const opt=ROUND_OPTS.find(o=>o.count===cnt);
+  const go=()=>nick.trim()&&onStart(nick.trim(),cnt);
   return(
-    <div className="screen-nick">
-      <BgDeco t={{bg1:"#ff6b6b",bg2:"#c471ed",bg3:"#12c2e9"}}/>
-      <div className="nick-card">
-        <div className="title-badge jua">✨ 진로 탐색 게임</div>
-        <h1 className="main-title jua">직업<br/>월드컵</h1>
-        <p className="sub-title">내 마음에 드는 직업을 찾아봐! 🔍</p>
-        <input className="nick-input jua" placeholder="닉네임을 입력해줘! 😊"
-          value={nick} onChange={e=>setNick(e.target.value)}
-          onKeyDown={e=>e.key==="Enter"&&nick.trim()&&onStart(nick.trim(),cnt)}
-          maxLength={10} autoFocus/>
-        <div style={{margin:".9rem 0 .4rem",fontSize:".8rem",color:"#bbb",fontWeight:700}}>몇 강부터 시작할까?</div>
-        <div className="round-select">
-          {ROUND_OPTS.map(o=>(
-            <button key={o.count} className={`round-btn jua ${cnt===o.count?"active":""}`}
-              onClick={()=>setCnt(o.count)}>{o.label}</button>
+    <div className="lobby">
+      <main className="lobby-inner">
+        <div className="mosaic" aria-hidden="true">
+          {preview.map((j,i)=>(
+            <div className="mosaic-tile" key={j.id} style={{animationDelay:`${i*60}ms`}}>
+              <img src={jobImg(j.keyword)} alt=""/>
+            </div>
           ))}
         </div>
-        <div style={{background:"#faf8ff",borderRadius:14,padding:".75rem 1rem",marginBottom:"1.2rem",fontSize:".75rem",color:"#aaa",lineHeight:1.8,textAlign:"left"}}>
-          <span style={{color:"#c471ed",fontWeight:700}}>8강</span> 약 4분 &nbsp;|&nbsp;
-          <span style={{color:"#3949ab",fontWeight:700}}>16강</span> 약 8분 &nbsp;|&nbsp;
-          <span style={{color:"#fb8c00",fontWeight:700}}>32강</span> 약 16분 &nbsp;|&nbsp;
-          <span style={{color:"#43a047",fontWeight:700}}>64강</span> 약 30분<br/>
-          <span style={{fontSize:".7rem"}}>강이 올라갈수록 더 다양한 직업을 탐색할 수 있어요!</span>
+        <span className="eyebrow">진로 탐색 게임</span>
+        <h1 className="hero-title">직업 월드컵</h1>
+        <p className="hero-sub">두 직업 중 더 끌리는 쪽을 고르다 보면<br/>나에게 꼭 맞는 직업이 남아요.</p>
+
+        <div className="form">
+          <label className="field-label" htmlFor="nick">닉네임</label>
+          <input id="nick" className="input" placeholder="닉네임을 입력해줘"
+            value={nick} onChange={e=>setNick(e.target.value)}
+            onKeyDown={e=>e.key==="Enter"&&go()}
+            maxLength={10} autoFocus/>
+          <span className="field-label">라운드</span>
+          <div className="segmented" role="radiogroup">
+            {ROUND_OPTS.map(o=>(
+              <button key={o.count} type="button" role="radio" aria-checked={cnt===o.count}
+                className={`seg-btn ${cnt===o.count?"active":""}`}
+                onClick={()=>setCnt(o.count)}>{o.label}</button>
+            ))}
+          </div>
+          <p className="hint"><b>{opt.count}개</b> 직업 · <b>{opt.count-1}번</b> 선택 · 약 <b>{opt.min}분</b></p>
+          <button className="btn-primary" disabled={!nick.trim()} onClick={go}>시작하기</button>
         </div>
-        <button className="start-btn jua" disabled={!nick.trim()}
-          onClick={()=>onStart(nick.trim(),cnt)}>게임 시작! 🚀</button>
-        <p style={{marginTop:"1rem",fontSize:".73rem",color:"#ccc",lineHeight:1.8}}>
-          정답은 없어요! 내 마음이 가는 곳이 답이에요 💝<br/>
-          선택을 반복하다 보면 나에게 맞는 직업이 나와요!
+
+        <p className="footnote">
+          정답은 없어요. 마음이 가는 쪽을 고르면 돼요.<br/>
+          매 판 {ALL_JOBS.length}개 직업 중에서 무작위로 나와요.
         </p>
-      </div>
+      </main>
     </div>
   );
 }
@@ -970,9 +947,8 @@ function App(){
   const [total,setTotal]=useState(16);
   const [winner,setWinner]=useState(null);
 
-  useEffect(()=>{
-    if(screen==="nick"||screen==="result") document.body.className="theme-lobby";
-  },[screen]);
+  useEffect(()=>{if(screen!=="game")setBodyDark(false);},[screen]);
+  useEffect(()=>{window.scrollTo(0,0);},[screen]);
 
   const start=(nick,cnt)=>{
     const c=Math.min(cnt,ALL_JOBS.length);
@@ -980,8 +956,8 @@ function App(){
     setGameJobs(shuffle(ALL_JOBS).slice(0,c));
     setScreen("game");
   };
-  const finish=(job)=>{setWinner(job);document.body.className="theme-result";setScreen("result");};
-  const retry=()=>{setWinner(null);document.body.className="theme-lobby";setScreen("nick");};
+  const finish=(job)=>{setWinner(job);setScreen("result");};
+  const retry=()=>{setWinner(null);setScreen("nick");};
 
   if(screen==="nick")   return <NicknameScreen onStart={start}/>;
   if(screen==="game")   return <GameScreen nickname={nickname} jobs={gameJobs} total={total} onFinish={finish}/>;

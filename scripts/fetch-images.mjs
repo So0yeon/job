@@ -33,7 +33,7 @@ const QUERY = {
   illustrator: "illustrator drawing",
   makeup: "makeup artist",
   lawyer: "lawyer court",
-  prosecutor: "courtroom",
+  prosecutor: "investigation evidence",
   soldier: "soldier salute",
   coastguard: "coast guard boat",
   rescue: "rescue team",
