@@ -8,6 +8,7 @@
 <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.24.7/babel.min.js"></script>
+<script src="job-images.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Nanum Gothic',sans-serif;min-height:100vh;overflow-x:hidden;transition:background 1.2s ease}
@@ -456,7 +457,7 @@ const ALL_JOBS = [
    person:"제임스 핸슨",
    skills:["과학지식","분석력","수학"], subjects:["과학","수학","지리"], traits:["지구가 걱정되는 사람","데이터를 좋아하는 사람"]},
 
-  {id:64, name:"문화재보존가", emoji:"🏛️", keyword:"museum",
+  {id:64, name:"문화재보존가", emoji:"🏛️", keyword:"restoration",
    work:"오래된 유물이나 건물을 복원하고 보존해요. 역사와 문화를 미래 세대에 전달해요!",
    person:"한석홍",
    skills:["역사지식","손재주","꼼꼼함"], subjects:["역사","미술","과학"], traits:["역사를 좋아하는 사람","세심한 사람"]},
@@ -534,62 +535,11 @@ function pickComment(size,total){
   return pool[Math.floor(Math.random()*pool.length)];
 }
 
-const PEXELS_KEY="ph3Wz1QGj4xiXKWNl0yqoDCQaMVtXH7nUCKugmTOLwPDXdZuckSGgTii";
-const imgCache={};
-
+// 사진 주소는 job-images.js 에 고정 저장 (API 호출 없음 → 요청 한도 걱정 없음)
+// 주소가 없는 직업은 이모지로 표시돼요.
 function useJobImg(keyword){
-  const [src,setSrc]=useState(imgCache[keyword]||null);
-  const [loading,setLoading]=useState(!imgCache[keyword]);
-
-  useEffect(()=>{
-
-    if(imgCache[keyword]){
-      setSrc(imgCache[keyword]);
-      setLoading(false);
-      return;
-    }
-
-    let dead=false;
-    setLoading(true);
-
-    fetch(
-      `https://api.pexels.com/v1/search?query=${encodeURIComponent(keyword + " people")}&per_page=1`,
-      {
-        headers:{
-          Authorization:PEXELS_KEY
-        }
-      }
-    )
-    .then(r=>r.json()).then(d=>{
-      if(!dead&&d.photos&&d.photos.length){
-        const u=d.photos[0].src.medium;
-        imgCache[keyword]=u;
-        setSrc(u);
-      }
-    })
-      
-    .catch(()=>{
-
-      // fetch 자체 실패 시 fallback
-      const fallback =
-        "https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg";
-
-      if(!dead){
-        setSrc(fallback);
-      }
-
-    })
-    .finally(()=>{
-      if(!dead)setLoading(false);
-    });
-
-    return()=>{
-      dead=true;
-    };
-
-  },[keyword]);
-
-  return {src,loading};
+  const src=(window.JOB_IMAGES||{})[keyword]||null;
+  return {src,loading:false};
 }
 
 function shuffle(arr){
