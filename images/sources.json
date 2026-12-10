@@ -30,5 +30,149 @@
   "restoration": {
     "id": 2544634,
     "page": "https://pixabay.com/photos/mining-juice-slovakia-unesco-chapel-2544634/"
+  },
+  "singer": {
+    "id": 1867754,
+    "page": "https://pixabay.com/photos/audience-band-celebration-concert-1867754/"
+  },
+  "actor": {
+    "id": 895148,
+    "page": "https://pixabay.com/photos/barber-seville-opera-performance-895148/"
+  },
+  "dancer": {
+    "id": 1376250,
+    "page": "https://pixabay.com/photos/ballerinas-dance-ballet-dancers-1376250/"
+  },
+  "announcer": {
+    "id": 879849,
+    "page": "https://pixabay.com/photos/news-entrepreneur-competition-879849/"
+  },
+  "comedian": {
+    "id": 2125295,
+    "page": "https://pixabay.com/photos/comedian-face-performance-comic-2125295/"
+  },
+  "animator": {
+    "id": 792180,
+    "page": "https://pixabay.com/photos/technology-tablet-digital-tablet-792180/"
+  },
+  "illustrator": {
+    "id": 4570796,
+    "page": "https://pixabay.com/photos/graphics-tablet-drawing-laptop-4570796/"
+  },
+  "makeup": {
+    "id": 3445376,
+    "page": "https://pixabay.com/photos/watercolor-colour-art-paint-brush-3445376/"
+  },
+  "lawyer": {
+    "id": 2388500,
+    "page": "https://pixabay.com/photos/lady-justice-legal-law-justice-2388500/"
+  },
+  "prosecutor": {
+    "id": 2492011,
+    "page": "https://pixabay.com/photos/gavel-auction-law-hammer-symbol-2492011/"
+  },
+  "soldier": {
+    "id": 19896,
+    "page": "https://pixabay.com/photos/symbol-army-soldiers-toy-figures-19896/"
+  },
+  "coastguard": {
+    "id": 5812999,
+    "page": "https://pixabay.com/photos/coast-guard-canada-boat-5812999/"
+  },
+  "rescue": {
+    "id": 4495488,
+    "page": "https://pixabay.com/photos/fire-fighting-helm-firefighters-4495488/"
+  },
+  "civilservant": {
+    "id": 1962249,
+    "page": "https://pixabay.com/photos/business-man-work-businessman-1962249/"
+  },
+  "politician": {
+    "id": 5960363,
+    "page": "https://pixabay.com/photos/parliament-building-illuminated-5960363/"
+  },
+  "accountant": {
+    "id": 385506,
+    "page": "https://pixabay.com/photos/calculator-calculation-insurance-385506/"
+  },
+  "banker": {
+    "id": 1524871,
+    "page": "https://pixabay.com/photos/atm-money-euro-withdraw-cash-cash-1524871/"
+  },
+  "investor": {
+    "id": 1853262,
+    "page": "https://pixabay.com/photos/blur-chart-computer-data-finance-1853262/"
+  },
+  "hotel": {
+    "id": 5975962,
+    "page": "https://pixabay.com/photos/receptionists-phone-call-hotel-5975962/"
+  },
+  "tourguide": {
+    "id": 4739184,
+    "page": "https://pixabay.com/photos/italy-tourism-city-to-travel-taxi-4739184/"
+  },
+  "semiconductor": {
+    "id": 876099,
+    "page": "https://pixabay.com/photos/integrated-circuit-device-chip-876099/"
+  },
+  "automotive": {
+    "id": 7232127,
+    "page": "https://pixabay.com/photos/car-vehicle-man-7232127/"
+  },
+  "datascience": {
+    "id": 2722107,
+    "page": "https://pixabay.com/photos/hand-type-keyboard-money-finance-2722107/"
+  },
+  "hacker": {
+    "id": 4610993,
+    "page": "https://pixabay.com/photos/cyber-security-internet-network-4610993/"
+  },
+  "battery": {
+    "id": 5305728,
+    "page": "https://pixabay.com/photos/battery-charge-technology-lithium-5305728/"
+  },
+  "weather": {
+    "id": 5368435,
+    "page": "https://pixabay.com/photos/clouds-storm-rain-weather-cloudy-5368435/"
+  },
+  "acupuncture": {
+    "id": 9956033,
+    "page": "https://pixabay.com/photos/kwellness-traditionalmedicine-9956033/"
+  },
+  "paramedic": {
+    "id": 1005433,
+    "page": "https://pixabay.com/photos/ambulance-the-medicine-hospital-1005433/"
+  },
+  "optician": {
+    "id": 9864287,
+    "page": "https://pixabay.com/photos/glasses-optician-ophthalmologist-9864287/"
+  },
+  "nursery": {
+    "id": 1694970,
+    "page": "https://pixabay.com/photos/student-school-boy-drawing-sight-1694970/"
+  },
+  "barista": {
+    "id": 206142,
+    "page": "https://pixabay.com/photos/coffee-coffee-grinds-cafe-206142/"
+  },
+  "hairdresser": {
+    "id": 4666064,
+    "page": "https://pixabay.com/photos/hairdresser-table-shear-hair-4666064/"
+  },
+  "florist": {
+    "id": 10591385,
+    "page": "https://pixabay.com/photos/flowers-bouquet-tulips-eucalyptus-10591385/"
+  },
+  "esports": {
+    "id": 7502317,
+    "page": "https://pixabay.com/photos/music-e-sports-gamer-man-portrait-7502317/"
+  },
+  "zookeeper": {
+    "id": 563004,
+    "page": "https://pixabay.com/photos/crocodile-alligator-ranger-563004/"
+  },
+  "carpenter": {
+    "id": 4863393,
+    "page": "https://pixabay.com/photos/workshop-carpenter-crafts-artisan-4863393/"
   }
 }
